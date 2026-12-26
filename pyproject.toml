@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uoft-sta257-exam-p-probability-helper"
+version = "1.0.0"
+description = "UofT STA257/STA261 & SOA Exam P Probability helper: exact distributions, deductible/limit/coinsurance LER calculator, Bayes solver, and practice problem generator."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Kai Teng", email = "632125398@qq.com"}]
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

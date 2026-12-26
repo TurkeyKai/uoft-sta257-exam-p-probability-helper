@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UofT STA257 &amp; SOA Exam P Helper</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #020617; color: #e2e8f0; margin: 0; padding: 28px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; color: #94a3b8; margin-bottom: 4px; }
+    input { width: 100%; box-sizing: border-box; background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 8px 10px; border-radius: 8px; }
+    .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .box { background: #1e293b; padding: 12px; border-radius: 10px; }
+    .box span { display: block; font-size: 0.78rem; color: #94a3b8; }
+    .box strong { font-size: 1.1rem; color: #fb923c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>UofT STA257 / SOA Exam P Policy Modification Calculator</h1>
+    <section class="card">
+      <h2>Exponential Loss: Deductible, Policy Limit &amp; LER</h2>
+      <div class="row">
+        <div><label>Mean Loss &theta; ($)</label><input id="theta" type="number" value="1000" oninput="calc()" /></div>
+        <div><label>Deductible d ($)</label><input id="ded" type="number" value="250" oninput="calc()" /></div>
+        <div><label>Policy Limit u ($)</label><input id="lim" type="number" value="3000" oninput="calc()" /></div>
+      </div>
+      <div class="out" id="out"></div>
+    </section>
+  </div>
+  <script>
+    function calc() {
+      const th = parseFloat(document.getElementById('theta').value);
+      const d = parseFloat(document.getElementById('ded').value);
+      const u = parseFloat(document.getElementById('lim').value);
+      const sd = Math.exp(-d / th);
+      const el = u > d ? th * (sd - Math.exp(-u / th)) : 0;
+      const ep = el / sd;
+      const ler = 1 - el / th;
+      document.getElementById('out').innerHTML = [
+        ['E[Y^L] (Per Loss)', '$' + el.toFixed(2)],
+        ['E[Y^P] (Per Payment)', '$' + ep.toFixed(2)],
+        ['P(X > d)', (sd * 100).toFixed(2) + '%'],
+        ['Loss Elimination Ratio', (ler * 100).toFixed(2) + '%'],
+      ].map(([k, v]) => `<div class="box"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    }
+    calc();
+  </script>
+</body>
+</html>
