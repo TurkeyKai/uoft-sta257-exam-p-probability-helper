@@ -7,6 +7,8 @@
 > **Beginner-Friendly Guide (English + 中文详解)**  
 > Built for students starting **University of Toronto STA257 / STA261 (Probability & Statistics)** and preparing for **SOA Exam P (Probability)**.  
 > 专为刚入门多伦多大学 **STA257/261（概率论与数理统计）** 及备考 **SOA Exam P** 的同学打造的零基础分步讲解与保单条款赔付计算工具。
+>
+> 📖 **Full Step-by-Step Worked Examples & Exam P Walkthrough | 完整手把手分步解题手册**: [docs/STEP_BY_STEP_GUIDE.md](docs/STEP_BY_STEP_GUIDE.md)
 
 ---
 
